@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.zip
+
+# scratch privado do inbox — local, NUNCA versionado (ver capturar/SKILL.md)
+cerebro/inbox/*/privado/

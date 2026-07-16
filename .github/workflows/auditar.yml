@@ -1,0 +1,26 @@
+name: auditar
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  auditar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 200  # o auditor lê os últimos 200 commits
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Sem `pip install`: o kit é stdlib-only, de propósito.
+      # O cliente pode não ter pip — se o CI precisasse, o kit estaria mentindo.
+
+      - name: Testes do kit
+        run: python3 -m unittest discover -s .kit/tests -v
+
+      - name: Auditar o cérebro
+        run: python3 .kit/bin/auditar.py
